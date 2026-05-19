@@ -1,0 +1,577 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-04-26T00:22:40.116+08:00  INFO 26153 --- [secondhand-book] [           main] c.b.s.SecondhandBookApplication          : Starting SecondhandBookApplication v1.0.0 using Java 21.0.7 with PID 26153 (/Users/aoxiang/Desktop/二手书管理平台/backend/target/secondhand-book-1.0.0.jar started by aoxiang in /Users/aoxiang/Desktop/二手书管理平台/backend)
+2026-04-26T00:22:40.117+08:00 DEBUG 26153 --- [secondhand-book] [           main] c.b.s.SecondhandBookApplication          : Running with Spring Boot v3.3.5, Spring v6.1.14
+2026-04-26T00:22:40.117+08:00  INFO 26153 --- [secondhand-book] [           main] c.b.s.SecondhandBookApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-04-26T00:22:40.385+08:00  INFO 26153 --- [secondhand-book] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-26T00:22:40.386+08:00  INFO 26153 --- [secondhand-book] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-26T00:22:40.412+08:00  INFO 26153 --- [secondhand-book] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 0 Redis repository interfaces.
+2026-04-26T00:22:40.647+08:00  INFO 26153 --- [secondhand-book] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-04-26T00:22:40.653+08:00  INFO 26153 --- [secondhand-book] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-26T00:22:40.653+08:00  INFO 26153 --- [secondhand-book] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-04-26T00:22:40.667+08:00  INFO 26153 --- [secondhand-book] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-04-26T00:22:40.667+08:00  INFO 26153 --- [secondhand-book] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 535 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Get /192.168.0.100 network interface 
+Get network interface info: name:en0 (en0)
+Initialization Sequence datacenterId:9 workerId:18
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.7 
+2026-04-26T00:22:41.172+08:00  INFO 26153 --- [secondhand-book] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-04-26T00:22:41.176+08:00  INFO 26153 --- [secondhand-book] [           main] c.b.s.SecondhandBookApplication          : Started SecondhandBookApplication in 1.203 seconds (process running for 1.377)
+2026-04-26T00:28:23.767+08:00  INFO 26153 --- [secondhand-book] [nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-26T00:28:23.768+08:00  INFO 26153 --- [secondhand-book] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-26T00:28:23.768+08:00  INFO 26153 --- [secondhand-book] [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@504189c8] was not registered for synchronization because synchronization is not active
+2026-04-26T00:28:23.856+08:00  INFO 26153 --- [secondhand-book] [nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-26T00:28:23.918+08:00  INFO 26153 --- [secondhand-book] [nio-8080-exec-2] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1048ad36
+2026-04-26T00:28:23.919+08:00  INFO 26153 --- [secondhand-book] [nio-8080-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@293548447 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,real_name,phone,role,status,create_time,update_time FROM sys_user WHERE (username = ?)
+==> Parameters: admin(String)
+<==    Columns: id, username, password, real_name, phone, role, status, create_time, update_time
+<==        Row: 1, admin, $2b$10$RkzWhFsK5fWFt2VHEQ8keOJs4xb9jrIm/cn3zVW46f7Ps0I3tsIvu, 管理员, null, admin, 1, 2026-04-25 23:35:17, 2026-04-26 00:08:24
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@504189c8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@155e12c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1975068818 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@155e12c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61b266] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@625061573 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61b266]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c9b3fff] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2045444414 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c9b3fff]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1ab814d1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@997921865 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 2(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1ab814d1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44e3471f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@660195990 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44e3471f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3b5b3f49] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1709071490 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3b5b3f49]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3702a1f9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@548393431 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3702a1f9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12d0eac] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1607616055 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12d0eac]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@496e9fc3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@79731495 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 4(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@496e9fc3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@efcd5f3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@241528488 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,buyer_name,buyer_phone,buyer_address,transaction_code,total_amount,status,remark,create_time,update_time,pay_time,ship_time,complete_time FROM sales_order WHERE (status >= ?)
+==> Parameters: 1(Integer)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@efcd5f3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23a7398b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@316361881 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@23a7398b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f794ced] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@897656733 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f794ced]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d4964b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@236156961 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d4964b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f2e721a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1802294138 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f2e721a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1383839d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@788630869 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1383839d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@797fd99] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@143067549 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 2(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@797fd99]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52abc254] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1785235117 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52abc254]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@bbafc9d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@118433500 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@bbafc9d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ea44e8c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@841353681 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ea44e8c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@17bcb18] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1306994069 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@17bcb18]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@cab218f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1406605321 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 4(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@cab218f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66ffbf2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1394410985 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,buyer_name,buyer_phone,buyer_address,transaction_code,total_amount,status,remark,create_time,update_time,pay_time,ship_time,complete_time FROM sales_order WHERE (status >= ?)
+==> Parameters: 1(Integer)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66ffbf2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2ffc6710] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@557554847 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2ffc6710]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@600696a4] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@739158355 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@600696a4]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@544e7670] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2714091 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@544e7670]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@68105ddc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1330273112 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 2(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@68105ddc]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d4ea917] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@391833055 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d4ea917]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36277c9b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1042906457 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36277c9b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4b18e82e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1180075634 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4b18e82e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@25711a95] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@698670989 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@25711a95]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fa5c8b7] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1118683748 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 4(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fa5c8b7]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b411028] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1247842695 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,buyer_name,buyer_phone,buyer_address,transaction_code,total_amount,status,remark,create_time,update_time,pay_time,ship_time,complete_time FROM sales_order WHERE (status >= ?)
+==> Parameters: 1(Integer)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b411028]
+2026-04-26T00:38:06.105+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=58s413ms).
+2026-04-26T00:54:04.353+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m28s237ms).
+2026-04-26T01:11:32.674+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m28s296ms).
+2026-04-26T01:27:30.597+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m27s913ms).
+2026-04-26T01:42:58.471+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m27s874ms).
+2026-04-26T01:56:47.598+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m19s125ms).
+2026-04-26T02:12:45.717+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m28s106ms).
+2026-04-26T02:22:45.751+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m29s974ms).
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c80c128] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1380398280 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c80c128]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@137a3ef3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1235821621 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@137a3ef3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@319aecda] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1934999996 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@319aecda]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c847bf0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@715039366 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 2(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c847bf0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a007577] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@95733820 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a007577]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7321bc14] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@442746058 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7321bc14]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d84480a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@331061426 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6d84480a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60a227c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1233252015 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60a227c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43d334eb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@337508143 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 4(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@43d334eb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50949d5c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@180002761 wrapping com.mysql.cj.jdbc.ConnectionImpl@1048ad36] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,buyer_name,buyer_phone,buyer_address,transaction_code,total_amount,status,remark,create_time,update_time,pay_time,ship_time,complete_time FROM sales_order WHERE (status >= ?)
+==> Parameters: 1(Integer)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@50949d5c]
+2026-04-26T02:37:41.426+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m25s667ms).
+2026-04-26T03:38:10.630+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=58s408ms).
+2026-04-26T03:54:28.306+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m47s666ms).
+2026-04-26T04:12:36.678+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=18m8s372ms).
+2026-04-26T04:29:21.579+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m14s888ms).
+2026-04-26T04:45:38.330+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m46s746ms).
+2026-04-26T05:01:43.227+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m4s897ms).
+2026-04-26T05:18:29.244+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m16s11ms).
+2026-04-26T05:34:53.154+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m53s904ms).
+2026-04-26T05:51:54.728+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m31s568ms).
+2026-04-26T06:07:24.614+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m29s886ms).
+2026-04-26T06:23:52.497+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m57s875ms).
+2026-04-26T06:34:24.784+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m32s287ms).
+2026-04-26T06:52:25.693+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m30s899ms).
+2026-04-26T07:10:30.581+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m34s878ms).
+2026-04-26T07:28:25.472+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m54s891ms).
+2026-04-26T07:46:26.359+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m30s876ms).
+2026-04-26T08:03:06.262+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m39s903ms).
+2026-04-26T08:21:35.447+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m59s177ms).
+2026-04-26T08:35:23.317+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m47s870ms).
+2026-04-26T08:53:25.048+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m1s719ms).
+2026-04-26T09:09:34.920+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m9s872ms).
+2026-04-26T09:26:21.828+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m16s903ms).
+2026-04-26T09:36:29.713+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m7s885ms).
+2026-04-26T09:54:45.413+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m45s690ms).
+2026-04-26T10:11:41.232+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m25s812ms).
+2026-04-26T10:28:11.300+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m30s68ms).
+2026-04-26T10:37:35.749+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m54s441ms).
+2026-04-26T10:54:29.633+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m23s875ms).
+2026-04-26T10:58:08.080+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=48s789ms).
+2026-04-26T11:26:02.121+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=27m54s40ms).
+2026-04-26T11:38:28.308+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=12m26s188ms).
+2026-04-26T11:54:38.924+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m10s616ms).
+2026-04-26T12:12:19.791+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m40s867ms).
+2026-04-26T12:33:50.984+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=21m31s193ms).
+2026-04-26T12:54:40.100+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m49s116ms).
+2026-04-26T13:10:28.822+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m48s722ms).
+2026-04-26T13:21:16.112+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m47s290ms).
+2026-04-26T13:37:16.610+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m498ms).
+2026-04-26T13:45:24.628+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m8s18ms).
+2026-04-26T13:50:59.564+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m34s936ms).
+2026-04-26T14:19:23.005+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=28m23s441ms).
+2026-04-26T14:25:14.349+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m51s344ms).
+2026-04-26T14:36:10.486+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m56s137ms).
+2026-04-26T14:46:39.947+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=10m29s461ms).
+2026-04-26T15:12:51.387+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=26m11s440ms).
+2026-04-26T15:22:41.052+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=9m49s665ms).
+2026-04-26T15:23:30.992+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=49s940ms).
+2026-04-26T15:25:19.812+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m48s820ms).
+2026-04-26T15:27:55.429+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m35s617ms).
+2026-04-26T15:42:02.953+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m7s524ms).
+2026-04-26T16:21:49.951+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=39m46s998ms).
+2026-04-26T16:24:43.509+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m53s558ms).
+2026-04-26T16:34:29.746+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=9m46s237ms).
+2026-04-26T17:21:01.770+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=46m32s24ms).
+2026-04-26T17:24:26.416+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m24s646ms).
+2026-04-26T17:25:46.425+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m20s9ms).
+2026-04-26T17:26:52.224+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m5s799ms).
+2026-04-26T17:29:29.487+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m37s263ms).
+2026-04-26T17:32:23.143+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m53s656ms).
+2026-04-26T17:33:35.377+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m12s234ms).
+2026-04-26T17:42:29.435+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m21s191ms).
+2026-04-26T17:57:28.383+08:00  WARN 26153 --- [secondhand-book] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m58s948ms).
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@376e11f8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@967436645 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@376e11f8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f32cc65] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1227290663 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 0(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3f32cc65]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18bb1c11] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1331333976 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18bb1c11]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cf5600b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@810448512 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 2(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1cf5600b]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b2dc5f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@896536890 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM inventory WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b2dc5f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7442f7ca] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1619430713 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order
+==> Parameters: 
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7442f7ca]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fe2ba82] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@209583123 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 1(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6fe2ba82]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58c2f103] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@571369011 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 3(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58c2f103]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2be3ad9c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1692801802 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM sales_order WHERE (status = ?)
+==> Parameters: 4(Integer)
+<==    Columns: total
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2be3ad9c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@70e5cb5c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1188824977 wrapping com.mysql.cj.jdbc.ConnectionImpl@3d967a88] will not be managed by Spring
+==>  Preparing: SELECT id,order_no,buyer_name,buyer_phone,buyer_address,transaction_code,total_amount,status,remark,create_time,update_time,pay_time,ship_time,complete_time FROM sales_order WHERE (status >= ?)
+==> Parameters: 1(Integer)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@70e5cb5c]
+2026-04-26T17:58:27.200+08:00  INFO 26153 --- [secondhand-book] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-04-26T17:58:27.202+08:00  INFO 26153 --- [secondhand-book] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
