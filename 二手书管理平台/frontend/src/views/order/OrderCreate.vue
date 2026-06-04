@@ -14,21 +14,20 @@
         </el-form-item>
 
         <h4>商品信息</h4>
-        <div v-for="(item, index) in form.items" :key="index" style="margin-bottom: 16px; padding: 16px; border: 1px solid #dcdfe6; border-radius: 4px">
-          <div style="display: flex; gap: 12px; align-items: flex-start">
-            <el-select v-model="item.inventoryId" filterable placeholder="选择书籍" style="width: 300px" @change="(val) => handleBookChange(val, item)">
-              <el-option
-                v-for="book in availableBooks"
-                :key="book.id"
-                :label="`${book.bookTitle} [${book.code}] (${book.qualityLabel})`"
-                :value="book.id"
-              />
-            </el-select>
-            <el-input-number v-model="item.salePrice" :min="0" :precision="2" placeholder="售价" />
+        <div v-for="(item, index) in form.items" :key="index" class="item-row">
+          <div class="item-main">
+            <div style="flex: 1; min-width: 0">
+              <div v-if="item.selectedBook" class="selected-book" @click="openPicker(index)">
+                <span class="book-title">{{ item.selectedBook.bookTitle }}</span>
+                <span class="book-meta">{{ item.selectedBook.code }} · {{ item.selectedBook.qualityLabel }} · {{ item.selectedBook.warehouseName }} {{ item.selectedBook.shelfName }}</span>
+                <el-icon class="swap-icon"><EditPen /></el-icon>
+              </div>
+              <el-button v-else @click="openPicker(index)" style="width: 100%">
+                <el-icon style="margin-right:4px"><Search /></el-icon>点击选择书籍
+              </el-button>
+            </div>
+            <el-input-number v-model="item.salePrice" :min="0" :precision="2" placeholder="售价" style="width:130px" />
             <el-button type="danger" link @click="removeItem(index)">删除</el-button>
-          </div>
-          <div v-if="item.selectedBook" style="margin-top: 8px; color: #606266; font-size: 13px">
-            识别码: {{ item.selectedBook.code }} | 品质: {{ item.selectedBook.qualityLabel }} | 位置: {{ item.selectedBook.warehouseName }} {{ item.selectedBook.shelfName }}
           </div>
         </div>
 
@@ -40,6 +39,54 @@
         </el-form-item>
       </el-form>
     </el-card>
+
+    <!-- 选书弹窗 -->
+    <el-dialog v-model="pickerVisible" title="选择书籍" width="750px" :close-on-click-modal="false">
+      <div class="picker-toolbar">
+        <el-input v-model="searchKeyword" placeholder="搜索书名 / 识别码 / 货架…" clearable @input="filterBooks" style="width: 100%">
+          <template #prefix><el-icon><Search /></el-icon></template>
+        </el-input>
+      </div>
+      <el-table
+        :data="filteredBooks"
+        highlight-current-row
+        @row-click="pickBook"
+        max-height="380"
+        style="cursor: pointer; margin-top: 12px"
+        :row-class-name="(row) => row.id === tempSelectedId ? 'picker-row-selected' : ''"
+      >
+        <el-table-column prop="bookTitle" label="书名" min-width="160" />
+        <el-table-column prop="code" label="识别码" width="120" />
+        <el-table-column label="品质" width="70">
+          <template #default="{ row }">
+            <el-tag :type="row.quality === 1 ? 'success' : row.quality === 2 ? 'warning' : 'info'" size="small">
+              {{ row.qualityLabel }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="货架" width="130">
+          <template #default="{ row }">
+            {{ row.warehouseName }} {{ row.shelfName }}
+          </template>
+        </el-table-column>
+        <el-table-column label="售价" width="80">
+          <template #default="{ row }">
+            <span v-if="row.salePrice > 0" style="color:#E67E22;font-weight:bold">¥{{ row.salePrice }}</span>
+            <span v-else style="color:#999">未定价</span>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class="picker-footer">
+        <span v-if="tempSelectedBook" style="color:#2980b9">
+          已选：{{ tempSelectedBook.bookTitle }} [{{ tempSelectedBook.code }}]
+        </span>
+        <span v-else style="color:#999">点击行选择，或双击直接确认</span>
+      </div>
+      <template #footer>
+        <el-button @click="pickerVisible = false">取消</el-button>
+        <el-button type="primary" @click="confirmPick" :disabled="!tempSelectedId">确认选择</el-button>
+      </template>
+    </el-dialog>
 
     <el-dialog title="订单创建成功" v-model="successVisible" width="500px">
       <el-descriptions :column="1" border v-if="createdOrder">
@@ -72,8 +119,9 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
 import { ElMessage } from 'element-plus'
+import { Search, EditPen } from '@element-plus/icons-vue'
 import { createOrder } from '../../api/order'
 import { getAvailableInventory } from '../../api/inventory'
 
@@ -81,6 +129,27 @@ const availableBooks = ref([])
 const submitting = ref(false)
 const successVisible = ref(false)
 const createdOrder = ref(null)
+
+const pickerVisible = ref(false)
+const pickerTargetIndex = ref(-1)
+const searchKeyword = ref('')
+const tempSelectedId = ref(null)
+
+const tempSelectedBook = computed(() =>
+  availableBooks.value.find(b => b.id === tempSelectedId.value) || null
+)
+
+const filteredBooks = computed(() => {
+  const kw = searchKeyword.value?.toLowerCase() || ''
+  if (!kw) return availableBooks.value
+  return availableBooks.value.filter(b =>
+    (b.bookTitle || '').toLowerCase().includes(kw) ||
+    (b.code || '').toLowerCase().includes(kw) ||
+    (b.warehouseName || '').toLowerCase().includes(kw) ||
+    (b.shelfName || '').toLowerCase().includes(kw) ||
+    (b.qualityLabel || '').includes(kw)
+  )
+})
 
 const form = reactive({
   buyerName: '',
@@ -92,7 +161,7 @@ const form = reactive({
 
 const loadBooks = async () => {
   const res = await getAvailableInventory()
-  availableBooks.value = res.data
+  availableBooks.value = res.data || []
 }
 
 const addItem = () => {
@@ -103,11 +172,28 @@ const removeItem = (index) => {
   form.items.splice(index, 1)
 }
 
-const handleBookChange = (val, item) => {
-  item.selectedBook = availableBooks.value.find(b => b.id === val)
-  if (item.selectedBook && item.selectedBook.salePrice) {
-    item.salePrice = item.selectedBook.salePrice
+const openPicker = (index) => {
+  pickerTargetIndex.value = index
+  searchKeyword.value = ''
+  tempSelectedId.value = form.items[index]?.inventoryId || null
+  pickerVisible.value = true
+}
+
+const pickBook = (row) => {
+  tempSelectedId.value = row.id
+}
+
+const confirmPick = () => {
+  if (!tempSelectedId.value) return
+  const book = availableBooks.value.find(b => b.id === tempSelectedId.value)
+  if (!book) return
+  const item = form.items[pickerTargetIndex.value]
+  item.inventoryId = book.id
+  item.selectedBook = book
+  if (book.salePrice && book.salePrice > 0) {
+    item.salePrice = book.salePrice
   }
+  pickerVisible.value = false
 }
 
 const handleSubmit = async () => {
@@ -148,3 +234,61 @@ const handlePrint = () => {
 
 onMounted(loadBooks)
 </script>
+
+<style scoped>
+.item-row {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+}
+.item-main {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.selected-book {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #2980b9;
+  border-radius: 6px;
+  background: #EBF5FB;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.selected-book:hover {
+  background: #D6EAF8;
+}
+.book-title {
+  font-weight: 600;
+  color: #2c3e50;
+  white-space: nowrap;
+}
+.book-meta {
+  font-size: 12px;
+  color: #666;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.swap-icon {
+  color: #2980b9;
+  flex-shrink: 0;
+}
+.picker-toolbar {
+  margin-bottom: 4px;
+}
+.picker-footer {
+  margin-top: 8px;
+  font-size: 13px;
+}
+:deep(.picker-row-selected) {
+  background-color: #EBF5FB !important;
+}
+:deep(.picker-row-selected td) {
+  background-color: transparent !important;
+}
+</style>

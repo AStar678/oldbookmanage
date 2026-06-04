@@ -1,0 +1,1 @@
+import{t as e}from"./request-DvwPi7CI.js";var t=t=>e.post(`/order`,t),n=t=>e.get(`/order/page`,{params:t}),r=t=>e.put(`/order/${t}/approve-warehouse`),i=t=>e.put(`/order/${t}/complete`),a=t=>e.put(`/order/${t}/cancel`);export{n as a,t as i,a as n,i as r,r as t};

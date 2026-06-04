@@ -1,27 +1,35 @@
 <template>
   <div class="shop-home">
-    <!-- 搜索栏 -->
+    <!-- 课程搜索区 -->
+    <div class="course-bar">
+      <el-select v-model="selectedCollegeId" placeholder="选择学院" clearable @change="onCollegeChange" style="width:100%">
+        <el-option v-for="c in colleges" :key="c.id" :label="c.name" :value="c.id" />
+      </el-select>
+      <el-select v-model="selectedMajorId" placeholder="选择专业" clearable :disabled="!selectedCollegeId" @change="onMajorChange" style="width:100%">
+        <el-option v-for="m in majors" :key="m.id" :label="m.name" :value="m.id" />
+      </el-select>
+      <el-select v-model="selectedCourseId" placeholder="选择课程" clearable :disabled="!selectedMajorId" @change="onCourseChange" style="width:100%">
+        <el-option v-for="c in courses" :key="c.id" :label="c.name" :value="c.id" />
+      </el-select>
+    </div>
+
+    <!-- 关键词搜索 -->
     <div class="search-bar">
-      <el-input
-        v-model="keyword"
-        placeholder="搜索书名"
-        clearable
-        @keyup.enter="loadBooks"
-      >
+      <el-input v-model="keyword" placeholder="搜索书名" clearable @keyup.enter="loadBooks">
         <template #append>
           <el-button @click="loadBooks">搜索</el-button>
         </template>
       </el-input>
     </div>
 
+    <!-- 当前筛选提示 -->
+    <div v-if="selectedCourseId && currentCourseName" class="filter-tip">
+      <el-tag closable @close="clearCourse">{{ currentCourseName }} 教材</el-tag>
+    </div>
+
     <!-- 书籍列表 -->
     <div class="book-list">
-      <div
-        v-for="book in books"
-        :key="book.id"
-        class="book-card"
-        @click="goDetail(book.id)"
-      >
+      <div v-for="book in books" :key="book.id" class="book-card" @click="goDetail(book.id)">
         <div class="book-info">
           <h3 class="book-title">{{ book.bookTitle }}</h3>
           <p class="book-meta">{{ book.author }}</p>
@@ -33,16 +41,21 @@
           </div>
           <div class="book-price">
             <span class="price">¥{{ book.salePrice || book.cost }}</span>
-            <el-button size="small" type="primary" @click.stop="addToCart(book)">加入购物车</el-button>
+            <el-button size="small" color="#FF6B6B" @click.stop="addToCart(book)">加入购物车</el-button>
           </div>
         </div>
       </div>
     </div>
 
+    <!-- 空状态 -->
+    <div v-if="!loading && books.length === 0 && searched" class="empty">
+      <el-empty description="暂无符合条件的书籍" />
+    </div>
+
     <!-- 加载更多 -->
     <div class="load-more">
       <el-button v-if="hasMore" text @click="loadMore">加载更多</el-button>
-      <span v-else class="no-more">没有更多了</span>
+      <span v-else-if="books.length > 0" class="no-more">没有更多了</span>
     </div>
   </div>
 </template>
@@ -51,7 +64,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getShopBooks } from '../../api/shop'
+import { getShopBooks, getColleges, getMajors, getCourses } from '../../api/shop'
 
 const router = useRouter()
 const keyword = ref('')
@@ -59,19 +72,102 @@ const books = ref([])
 const page = ref(1)
 const pageSize = ref(10)
 const hasMore = ref(true)
+const loading = ref(false)
+const searched = ref(false)
+
+// 课程级联选择
+const colleges = ref([])
+const majors = ref([])
+const courses = ref([])
+const selectedCollegeId = ref(null)
+const selectedMajorId = ref(null)
+const selectedCourseId = ref(null)
+const currentCourseName = ref('')
+
+const loadColleges = async () => {
+  try {
+    const res = await getColleges()
+    colleges.value = (res.data?.data || res.data) || []
+  } catch (e) { /* ignore */ }
+}
+
+const onCollegeChange = async (val) => {
+  selectedMajorId.value = null
+  selectedCourseId.value = null
+  currentCourseName.value = ''
+  majors.value = []
+  courses.value = []
+  if (val) {
+    try {
+      const res = await getMajors(val)
+      majors.value = (res.data?.data || res.data) || []
+    } catch (e) { /* ignore */ }
+  }
+  loadBooks()
+}
+
+const onMajorChange = async (val) => {
+  selectedCourseId.value = null
+  currentCourseName.value = ''
+  courses.value = []
+  if (val) {
+    try {
+      const res = await getCourses(val)
+      courses.value = (res.data?.data || res.data) || []
+    } catch (e) { /* ignore */ }
+  }
+  loadBooks()
+}
+
+const onCourseChange = (val) => {
+  if (val) {
+    const c = courses.value.find(item => item.id === val)
+    currentCourseName.value = c?.name || ''
+  } else {
+    currentCourseName.value = ''
+  }
+  loadBooks()
+}
+
+const clearCourse = () => {
+  selectedCourseId.value = null
+  currentCourseName.value = ''
+  loadBooks()
+}
 
 const loadBooks = async () => {
+  loading.value = true
+  searched.value = true
   page.value = 1
-  const res = await getShopBooks({ current: page.value, size: pageSize.value, keyword: keyword.value })
-  books.value = res.data.records
-  hasMore.value = books.value.length < res.data.total
+  try {
+    const params = { current: page.value, size: pageSize.value, keyword: keyword.value }
+    if (selectedCourseId.value) {
+      params.courseId = selectedCourseId.value
+    }
+    const res = await getShopBooks(params)
+    const data = res.data?.data || res.data
+    books.value = data?.records || []
+    hasMore.value = books.value.length < (data?.total || 0)
+  } catch (e) {
+    books.value = []
+  } finally {
+    loading.value = false
+  }
 }
 
 const loadMore = async () => {
   page.value++
-  const res = await getShopBooks({ current: page.value, size: pageSize.value, keyword: keyword.value })
-  books.value.push(...res.data.records)
-  hasMore.value = books.value.length < res.data.total
+  try {
+    const params = { current: page.value, size: pageSize.value, keyword: keyword.value }
+    if (selectedCourseId.value) {
+      params.courseId = selectedCourseId.value
+    }
+    const res = await getShopBooks(params)
+    const data = res.data?.data || res.data
+    const newRecords = data?.records || []
+    books.value.push(...newRecords)
+    hasMore.value = books.value.length < (data?.total || 0)
+  } catch (e) { /* ignore */ }
 }
 
 const goDetail = (id) => {
@@ -99,14 +195,26 @@ const addToCart = (book) => {
   ElMessage.success('已加入购物车')
 }
 
-onMounted(loadBooks)
+onMounted(() => {
+  loadColleges()
+  loadBooks()
+})
 </script>
 
 <style scoped>
 .shop-home {
   padding: 12px;
 }
+.course-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
 .search-bar {
+  margin-bottom: 12px;
+}
+.filter-tip {
   margin-bottom: 12px;
 }
 .book-list {
@@ -145,6 +253,9 @@ onMounted(loadBooks)
   font-size: 20px;
   color: #f56c6c;
   font-weight: bold;
+}
+.empty {
+  padding: 40px 0;
 }
 .load-more {
   text-align: center;

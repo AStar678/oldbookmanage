@@ -59,7 +59,7 @@ public class StatisticsController {
         data.put("shipped", shipped);
         data.put("completed", completed);
 
-        // 销售额统计
+        // 总销售额（包括待发货、已发货、已完成）
         List<SalesOrder> paidOrders = salesOrderMapper.selectList(
                 new LambdaQueryWrapper<SalesOrder>().ge(SalesOrder::getStatus, 1)
         );
@@ -67,6 +67,22 @@ public class StatisticsController {
                 .map(SalesOrder::getTotalAmount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         data.put("totalSales", totalSales);
+
+        // 净销售额（已发货 + 已完成）
+        List<SalesOrder> netOrders = salesOrderMapper.selectList(
+                new LambdaQueryWrapper<SalesOrder>().ge(SalesOrder::getStatus, 3)
+        );
+        BigDecimal netSales = netOrders.stream()
+                .map(SalesOrder::getTotalAmount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        data.put("netSales", netSales);
+
+        // 总成本（所有库存的 cost 之和）
+        List<Inventory> allInventory = inventoryMapper.selectList(new LambdaQueryWrapper<>());
+        BigDecimal totalCost = allInventory.stream()
+                .map(inv -> inv.getCost() != null ? inv.getCost() : BigDecimal.ZERO)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        data.put("totalCost", totalCost);
 
         return Result.success(data);
     }

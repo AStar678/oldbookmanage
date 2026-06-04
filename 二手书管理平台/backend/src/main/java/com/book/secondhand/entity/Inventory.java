@@ -16,6 +16,7 @@ public class Inventory {
     private String code;
     private Long bookInfoId;
     private Long agentId;
+    private Long recycleRequestId;
     private Integer quality;
     private Integer status;
     private BigDecimal cost;

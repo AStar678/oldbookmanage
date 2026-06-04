@@ -3,10 +3,10 @@
     <el-card>
       <div style="margin-bottom: 16px; display: flex; gap: 12px">
         <el-input v-model="keyword" placeholder="搜索订单号/买家/电话/交易码" style="width: 300px" clearable @keyup.enter="loadData" />
-        <el-select v-model="statusFilter" placeholder="状态" clearable style="width: 120px" @change="loadData">
+        <el-select v-model="statusFilter" placeholder="状态" clearable style="width: 160px" @change="loadData">
           <el-option label="待付款" :value="0" />
           <el-option label="已付款" :value="1" />
-          <el-option label="待发货" :value="2" />
+          <el-option label="已批准(待发货)" :value="2" />
           <el-option label="已发货" :value="3" />
           <el-option label="已完成" :value="4" />
           <el-option label="已取消" :value="5" />
@@ -24,9 +24,9 @@
         <el-table-column prop="totalAmount" label="金额" width="100">
           <template #default="{ row }">¥{{ row.totalAmount }}</template>
         </el-table-column>
-        <el-table-column prop="statusLabel" label="状态" width="90">
+        <el-table-column label="状态" width="120">
           <template #default="{ row }">
-            <el-tag :type="row.status === 4 ? 'success' : row.status === 5 ? 'info' : 'primary'">
+            <el-tag :type="row.status === 4 ? 'success' : row.status === 5 ? 'info' : row.status === 2 ? 'warning' : 'primary'" size="small">
               {{ row.statusLabel }}
             </el-tag>
           </template>
@@ -34,7 +34,7 @@
         <el-table-column prop="createTime" label="创建时间" width="160" />
         <el-table-column label="操作" width="220">
           <template #default="{ row }">
-            <el-button v-if="row.status === 1" link type="primary" @click="handleShip(row.id)">发货</el-button>
+            <el-button v-if="row.status === 1" link type="warning" @click="handleApproveWarehouse(row.id)">移交仓库</el-button>
             <el-button v-if="row.status === 3" link type="success" @click="handleComplete(row.id)">完成</el-button>
             <el-button v-if="row.status < 3" link type="danger" @click="handleCancel(row.id)">取消</el-button>
             <el-button link type="primary" @click="showDetail(row)">详情</el-button>
@@ -78,7 +78,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { getOrderList, shipOrder, completeOrder, cancelOrder } from '../../api/order'
+import { getOrderList, approveWarehouse, completeOrder, cancelOrder } from '../../api/order'
 
 const loading = ref(false)
 const tableData = ref([])
@@ -103,10 +103,10 @@ const loadData = async () => {
   loading.value = false
 }
 
-const handleShip = async (id) => {
-  await ElMessageBox.confirm('确认发货？', '提示')
-  await shipOrder(id)
-  ElMessage.success('发货成功')
+const handleApproveWarehouse = async (id) => {
+  await ElMessageBox.confirm('确认移交仓库？（仓库端收到后将进行发货操作）', '移交仓库', { type: 'warning' })
+  await approveWarehouse(id)
+  ElMessage.success('已移交仓库，仓库端可发货')
   loadData()
 }
 

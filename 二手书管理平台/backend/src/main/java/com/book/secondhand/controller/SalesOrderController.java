@@ -21,6 +21,13 @@ public class SalesOrderController {
         return Result.success(salesOrderService.createOrder(request));
     }
 
+    // 管理员批准移交仓库（status 1→2）
+    @PutMapping("/{id}/approve-warehouse")
+    public Result<Void> approveWarehouse(@PathVariable Long id) {
+        salesOrderService.approveWarehouse(id);
+        return Result.success();
+    }
+
     @PutMapping("/{id}/ship")
     public Result<Void> ship(@PathVariable Long id) {
         salesOrderService.shipOrder(id);

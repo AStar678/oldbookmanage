@@ -1,0 +1,1 @@
+import{t as e}from"./axios-BEQW9aEU.js";var t=e.create({baseURL:`/api`,timeout:1e4}),n=e=>t.post(`/seller/request`,e),r=e=>t.get(`/seller/requests`,{params:e}),i=e=>t.put(`/seller/request/${e}/confirm`);export{r as n,n as r,i as t};

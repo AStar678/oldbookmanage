@@ -1,0 +1,1 @@
+import{t as e}from"./request-DvwPi7CI.js";var t=t=>e.get(`/agent/page`,{params:t}),n=()=>e.get(`/agent/list`),r=t=>e.post(`/agent`,t),i=(t,n)=>e.put(`/agent/${t}`,n),a=t=>e.delete(`/agent/${t}`);export{i as a,n as i,a as n,t as r,r as t};

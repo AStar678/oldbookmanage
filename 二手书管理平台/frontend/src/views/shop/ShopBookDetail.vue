@@ -18,7 +18,7 @@
       <div class="price-row">
         <span class="price">¥{{ book.salePrice || book.cost }}</span>
       </div>
-      <el-button type="primary" size="large" class="buy-btn" @click="addToCart">加入购物车</el-button>
+      <el-button color="#FF6B6B" size="large" class="buy-btn" @click="addToCart">加入购物车</el-button>
     </div>
   </div>
 </template>

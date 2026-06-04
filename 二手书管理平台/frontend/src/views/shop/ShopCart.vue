@@ -2,7 +2,7 @@
   <div class="shop-cart">
     <div v-if="cart.length === 0" class="empty">
       <el-empty description="购物车是空的，去首页选购吧" />
-      <el-button type="primary" @click="$router.push('/shop')">去逛逛</el-button>
+      <el-button color="#FF6B6B" @click="$router.push('/shop')">去逛逛</el-button>
     </div>
 
     <div v-else>
@@ -39,7 +39,7 @@
       </div>
 
       <div class="submit-bar">
-        <el-button type="primary" size="large" class="submit-btn" @click="submitOrder" :loading="submitting">
+        <el-button color="#FF6B6B" size="large" class="submit-btn" @click="submitOrder" :loading="submitting">
           提交订单
         </el-button>
       </div>
@@ -104,7 +104,9 @@ const submitOrder = async () => {
         salePrice: item.salePrice
       }))
     })
-    createdOrder.value = res.data
+    // shopRequest 是原始 axios 实例，无拦截器，需解包 Result 包装
+    const orderData = res.data.data || res.data
+    createdOrder.value = orderData
     successVisible.value = true
   } finally {
     submitting.value = false

@@ -17,7 +17,17 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(jwtInterceptor)
                 .addPathPatterns("/api/**")
-                .excludePathPatterns("/api/auth/login", "/api/shop/**");
+                .excludePathPatterns(
+                        "/api/auth/login",
+                        "/api/shop/**",
+                        "/api/seller/**",
+                        "/api/warehouse/**",
+                        "/api/course/colleges",
+                        "/api/course/majors",
+                        "/api/course/courses",
+                        "/api/course/course-books",
+                        "/api/course/course/*/books"
+                );
     }
 
     @Override

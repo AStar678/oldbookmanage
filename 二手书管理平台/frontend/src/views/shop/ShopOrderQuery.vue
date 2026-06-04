@@ -46,9 +46,12 @@ const query = async () => {
     return
   }
   searched.value = true
-  const res = await queryShopOrders(phone.value)
-  if (res.code === 200) {
-    orders.value = res.data
+  try {
+    const res = await queryShopOrders(phone.value)
+    // shopRequest 是原始 axios，需解包 Result 包装
+    orders.value = res.data?.data || res.data || []
+  } catch (e) {
+    orders.value = []
   }
 }
 

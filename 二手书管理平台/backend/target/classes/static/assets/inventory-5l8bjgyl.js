@@ -1,0 +1,1 @@
+import{t as e}from"./request-DvwPi7CI.js";var t=t=>e.post(`/inventory/inbound`,t),n=t=>e.get(`/inventory/page`,{params:t}),r=(t,n)=>e.put(`/inventory/${t}/status`,null,{params:{status:n}}),i=(t,n)=>e.put(`/inventory/${t}/price`,null,{params:{salePrice:n}}),a=t=>e.get(`/inventory/available`,{params:{bookInfoId:t}});export{r as a,i,n,t as r,a as t};

@@ -7,6 +7,7 @@ const routes = [
     name: 'Login',
     component: () => import('../views/Login.vue')
   },
+  // ======== 买家端（无需登录）========
   {
     path: '/shop',
     component: () => import('../views/shop/ShopLayout.vue'),
@@ -15,9 +16,21 @@ const routes = [
       { path: 'home', component: () => import('../views/shop/ShopHome.vue') },
       { path: 'book/:id', component: () => import('../views/shop/ShopBookDetail.vue') },
       { path: 'cart', component: () => import('../views/shop/ShopCart.vue') },
-      { path: 'orders', component: () => import('../views/shop/ShopOrderQuery.vue') }
+      { path: 'orders', component: () => import('../views/shop/ShopOrderQuery.vue') },
+      { path: 'return', component: () => import('../views/shop/ShopReturn.vue') }
     ]
   },
+  // ======== 卖家端（无需登录）========
+  {
+    path: '/seller',
+    component: () => import('../views/seller/SellerLayout.vue'),
+    redirect: '/seller/submit',
+    children: [
+      { path: 'submit', component: () => import('../views/seller/SellerSubmit.vue') },
+      { path: 'requests', component: () => import('../views/seller/SellerRequests.vue') }
+    ]
+  },
+  // ======== 管理端（需登录）========
   {
     path: '/',
     name: 'Layout',
@@ -71,7 +84,31 @@ const routes = [
         name: 'Exchange',
         component: () => import('../views/exchange/ExchangeList.vue'),
         meta: { title: '换货管理' }
+      },
+      {
+        path: '/recycle',
+        name: 'Recycle',
+        component: () => import('../views/recycle/RecycleReview.vue'),
+        meta: { title: '回收审核' }
+      },
+      {
+        path: '/course-manage',
+        name: 'CourseManage',
+        component: () => import('../views/course/CourseManage.vue'),
+        meta: { title: '课程教材' }
       }
+    ]
+  },
+  // ======== 仓库端（无需登录）========
+  {
+    path: '/warehouse',
+    component: () => import('../views/warehouse/WarehouseLayout.vue'),
+    redirect: '/warehouse/inbound',
+    children: [
+      { path: 'inbound', component: () => import('../views/warehouse/WarehouseInbound.vue') },
+      { path: 'outbound', component: () => import('../views/warehouse/WarehouseOutbound.vue') },
+      { path: 'returns', component: () => import('../views/warehouse/WarehouseReturns.vue') },
+      { path: 'history', component: () => import('../views/warehouse/WarehouseHistory.vue') }
     ]
   }
 ]
@@ -83,7 +120,8 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const userStore = useUserStore()
-  if (to.path.startsWith('/shop')) {
+  // 买家端、卖家端、仓库端不需要登录
+  if (to.path.startsWith('/shop') || to.path.startsWith('/seller') || to.path.startsWith('/warehouse')) {
     next()
   } else if (to.path !== '/login' && !userStore.isLoggedIn()) {
     next('/login')

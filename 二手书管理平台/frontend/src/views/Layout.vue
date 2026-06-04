@@ -41,6 +41,14 @@
           <el-icon><Refresh /></el-icon>
           <span>换货管理</span>
         </el-menu-item>
+        <el-menu-item index="/recycle">
+          <el-icon><CircleCheck /></el-icon>
+          <span>回收审核</span>
+        </el-menu-item>
+        <el-menu-item index="/course-manage">
+          <el-icon><Reading /></el-icon>
+          <span>课程教材</span>
+        </el-menu-item>
       </el-menu>
     </el-aside>
     <el-container>
@@ -60,7 +68,7 @@
 <script setup>
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '../store/user'
-import { DataLine, User, Collection, Box, Goods, ShoppingCart, Plus, Refresh } from '@element-plus/icons-vue'
+import { DataLine, User, Collection, Box, Goods, ShoppingCart, Plus, Refresh, CircleCheck, Reading } from '@element-plus/icons-vue'
 
 const router = useRouter()
 const route = useRoute()

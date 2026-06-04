@@ -11,14 +11,20 @@
         <el-table-column prop="oldInventoryId" label="旧书ID" />
         <el-table-column prop="newInventoryId" label="新书ID" />
         <el-table-column prop="reason" label="换货原因" />
-        <el-table-column prop="status" label="状态">
+        <el-table-column label="状态" width="120">
           <template #default="{ row }">
-            <el-tag :type="row.status === 1 ? 'success' : 'warning'">
-              {{ row.status === 1 ? '已完成' : '待处理' }}
-            </el-tag>
+            <el-tag v-if="row.status === 1" type="success">已完成</el-tag>
+            <el-tag v-else-if="row.status === 2" type="danger">已驳回</el-tag>
+            <el-tag v-else-if="row.status === 3" type="info">待仓库处理</el-tag>
+            <el-tag v-else type="warning">待审核</el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="createTime" label="创建时间" />
+        <el-table-column label="操作" width="100">
+          <template #default="{ row }">
+            <el-button v-if="row.status === 0" link type="primary" @click="handleApprove(row.id)">审批通过</el-button>
+          </template>
+        </el-table-column>
       </el-table>
 
       <el-pagination
@@ -56,8 +62,8 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
-import { getExchangeList, exchange } from '../../api/exchange'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { getExchangeList, exchange, approveExchange } from '../../api/exchange'
 
 const loading = ref(false)
 const tableData = ref([])
@@ -80,6 +86,13 @@ const handleSubmit = async () => {
   ElMessage.success('换货成功')
   showDialog.value = false
   Object.assign(form, { orderId: null, oldInventoryId: null, newInventoryId: null, reason: '' })
+  loadData()
+}
+
+const handleApprove = async (id) => {
+  await ElMessageBox.confirm('确认审批通过？（仓库端收到后将进行退换货处理）', '审批通过', { type: 'warning' })
+  await approveExchange(id)
+  ElMessage.success('已审批通过，移交仓库处理')
   loadData()
 }
 

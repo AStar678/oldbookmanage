@@ -88,6 +88,20 @@ public class SalesOrderService {
         return order;
     }
 
+    // 管理员批准移交仓库（status 1→2，仓库端才能看到）
+    @Transactional
+    public void approveWarehouse(Long orderId) {
+        SalesOrder order = salesOrderMapper.selectById(orderId);
+        if (order == null) {
+            throw new BusinessException("订单不存在");
+        }
+        if (order.getStatus() != 1) {
+            throw new BusinessException("当前状态不允许移交仓库（需已付款状态）");
+        }
+        order.setStatus(2); // 已批准，待仓库发货
+        salesOrderMapper.updateById(order);
+    }
+
     @Transactional
     public void shipOrder(Long orderId) {
         SalesOrder order = salesOrderMapper.selectById(orderId);
@@ -122,7 +136,7 @@ public class SalesOrderService {
         if (order == null) {
             throw new BusinessException("订单不存在");
         }
-        if (order.getStatus() > 2) {
+        if (order.getStatus() >= 3) {
             throw new BusinessException("已发货的订单不能取消");
         }
 
@@ -235,7 +249,7 @@ public class SalesOrderService {
         return switch (status) {
             case 0 -> "待付款";
             case 1 -> "已付款";
-            case 2 -> "待发货";
+            case 2 -> "已批准(待发货)";
             case 3 -> "已发货";
             case 4 -> "已完成";
             case 5 -> "已取消";

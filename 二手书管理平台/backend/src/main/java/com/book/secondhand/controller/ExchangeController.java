@@ -21,6 +21,13 @@ public class ExchangeController {
         return Result.success();
     }
 
+    // 管理员审批退换货申请（status 0→3，移交仓库）
+    @PutMapping("/{id}/approve")
+    public Result<Void> approve(@PathVariable Long id) {
+        exchangeService.approve(id);
+        return Result.success();
+    }
+
     @GetMapping("/page")
     public Result<Page<ExchangeRecord>> page(
             @RequestParam(defaultValue = "1") int current,

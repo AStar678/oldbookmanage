@@ -1,0 +1,1 @@
+import{t as e}from"./request-DvwPi7CI.js";var t=t=>e.get(`/book/page`,{params:t}),n=t=>e.post(`/book`,t),r=(t,n)=>e.put(`/book/${t}`,n),i=t=>e.delete(`/book/${t}`);export{r as i,i as n,t as r,n as t};
